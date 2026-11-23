@@ -2718,6 +2718,7 @@ async fn perform_http_json(state: &SharedConnectionState, request: hyper::Reques
             return Err(HttpError::DecodingAsUtf8(e));
         },
     };
+    debug!("JSON response: {:?}", response_string);
 
     if parts.status != StatusCode::OK {
         error!(
