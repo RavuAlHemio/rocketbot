@@ -1926,12 +1926,23 @@ async fn handle_received(body: &serde_json::Value, mut state: &mut ConnectionSta
             .expect("failed to enqueue room update subscription message");
 
         // get the server's settings
-        let settings_response = get_api_json(
-            &state.shared_state,
-            "api/v1/settings.public",
-            NO_QUERY_OPTIONS,
-        ).await.expect("failed to obtain server settings");
-        process_settings(&settings_response["settings"], state).await;
+        let mut settings_offset = 0;
+        loop {
+            let settings_response = get_api_json(
+                &state.shared_state,
+                &format!("api/v1/settings.public?offset={}", settings_offset),
+                NO_QUERY_OPTIONS,
+            ).await.expect("failed to obtain server settings");
+            debug!("batch of settings: {:?}", settings_response["settings"]);
+            process_settings(&settings_response["settings"], state).await;
+
+            let setting_count = settings_response["settings"].members_or_empty().count();
+            if setting_count > 0 {
+                settings_offset += setting_count;
+            } else {
+                break;
+            }
+        }
 
         // get which rooms we are currently in
         let room_list_body = serde_json::json!({
