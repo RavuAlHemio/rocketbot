@@ -15,7 +15,7 @@ use tracing::error;
 
 static PROGRESS_INDICATOR_RE: Lazy<Regex> = Lazy::new(|| Regex::new(concat!(
     "(?P<minus>-?)",
-    "(?P<number>0|[1-9][0-9]?[0-9]?|200)",
+    "(?P<number>[0-9]|[1-9][0-9]|1[0-9][0-9]|200)",
     "%",
     "(?:",
         "(?P<start>\\S)",
@@ -239,6 +239,8 @@ fn progress_replace(
     start_box: &[char],
     end_box: &[char],
 ) -> String {
+    assert!(number <= 200);
+
     let full_foreground = repeat_string(foreground_str, 2*bar_length);
     let full_background = repeat_string(background_str, bar_length);
 
