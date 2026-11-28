@@ -1,11 +1,46 @@
+:root {
+  --bg-color: #fff;
+  --text-color: #000;
+  --border-color: #000;
+  --link-color: #00e;
+  --active-link-color: #e00;
+  --visited-link-color: #707; /* classic calculation: average(link, active) */
+
+  --subtle-gray: #eee;
+  --subtle-cyan: #eff;
+  --less-subtle-cyan: #bff;
+  --subtle-blue: #dfefff;
+
+  --cov-ridden-bg: #0f0;
+  --cov-ridden-fg: #000;
+  --cov-other-ridden-bg: #66f;
+  --cov-other-ridden-fg: #000;
+  --cov-unridden-bg: #ccc;
+  --cov-unridden-fg: #000;
+  --cov-inactive-bg: #000;
+  --cov-inactive-fg: #fff;
+}
+
 body {
   font-family: sans-serif;
   margin: 8px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+a:link {
+  color: var(--link-color);
+}
+a:active {
+  color: var(--active-link-color);
+}
+a:visited {
+  color: var(--visited-link-color);
 }
 
 table > * > tr > th.unchanged.unchanged,
 table > * > tr > td.unchanged.unchanged {
-  color: white;
+  color: var(--bg-color);
   border-top: none;
 }
 
@@ -47,13 +82,13 @@ table.booktable > * > tr:first-child > th,
 table.booktable > * > tr:first-child > td,
 table.booktable.barless > * > tr:first-child > th,
 table.booktable.barless > * > tr:first-child > td {
-  border-top: 2px solid black;
+  border-top: 2px solid var(--border-color);
   padding-top: 0.6em;
 }
 
 table.booktable > * > tr > th,
 table.booktable > * > tr > td {
-  border-top: 1px solid black;
+  border-top: 1px solid var(--border-color);
 }
 
 table.booktable.barless > * > tr > th,
@@ -63,7 +98,7 @@ table.booktable.barless > * > tr > td {
 
 table.booktable > * > tr.new-section > td,
 table.booktable.barless > * > tr.new-section > td {
-  border-top: 2px solid black;
+  border-top: 2px solid var(--border-color);
   padding-top: 0.6em;
 }
 
@@ -76,7 +111,7 @@ table.booktable > * > tr:last-child > th,
 table.booktable > * > tr:last-child > td,
 table.booktable.barless > * > tr:last-child > th,
 table.booktable.barless > * > tr:last-child > td {
-  border-bottom: 2px solid black;
+  border-bottom: 2px solid var(--border-color);
   padding-bottom: 0.6em;
 }
 
@@ -113,19 +148,19 @@ table.thanks-grid td.thanks-count {
 }
 
 table.thanks-grid td.thanks-count.zero {
-  color: white;
+  color: var(--bg-color);
 }
 
 table.thanks-grid td.thanks-count.self {
-  background-color: #eee;
+  background-color: var(--subtle-gray);
 }
 
 table.thanks-grid .highlight {
-  background-color: #eff;
+  background-color: var(--subtle-cyan);
 }
 
 table.thanks-grid .bold-highlight {
-  background-color: #bff;
+  background-color: var(--less-subtle-cyan);
 }
 
 table.thanks-grid td.sum {
@@ -157,7 +192,7 @@ section.counter table tr.totals {
 }
 
 section.counter table tr:hover {
-  background-color: #dfefff;
+  background-color: var(--subtle-blue);
 }
 
 section.counter table.stats-user-day-hour th.hour,
@@ -213,22 +248,22 @@ main.bim-coverage .vehicles-box .block-name::after {
 }
 main.bim-coverage .vehicles-box .vehicle.ridden,
 main.bim-line-coverage .lines-box .line.ridden {
-  background-color: #0f0;
-  color: #000;
+  background-color: var(--cov-ridden-bg);
+  color: var(--cov-ridden-fg);
 }
 main.bim-coverage .vehicles-box .vehicle.unridden.other-ridden,
 main.bim-line-coverage .lines-box .line.unridden.other-ridden {
-  background-color: #66f;
-  color: #000;
+  background-color: var(--cov-other-ridden-bg);
+  color: var(--cov-other-ridden-fg);
 }
 main.bim-coverage .vehicles-box .vehicle.unridden.other-unridden.active,
 main.bim-line-coverage .lines-box .line.unridden.other-unridden {
-  background-color: #ccc;
-  color: #000;
+  background-color: var(--cov-unridden-bg);
+  color: var(--cov-unridden-fg);
 }
 main.bim-coverage .vehicles-box .vehicle.unridden.other-unridden.inactive {
-  background-color: #000;
-  color: #fff;
+  background-color: var(--cov-inactive-bg);
+  color: var(--cov-inactive-fg);
 }
 main.bim-coverage .vehicles-box .coupled-sequence {
   display: inline-block;
@@ -260,4 +295,19 @@ table.bim-ride-query table.vehicles td.type {
 }
 #chart-container {
   flex-grow: 1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #000;
+    --text-color: #fff;
+    --border-color: #999;
+    --subtle-gray: #111;
+
+    --link-color: #ee0;
+    --active-link-color: #e00;
+    --visited-link-color: #e70;
+
+    --cov-inactive-bg: #222;
+  }
 }
