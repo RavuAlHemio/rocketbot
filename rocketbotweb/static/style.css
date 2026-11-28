@@ -3,9 +3,10 @@ body {
   margin: 8px;
 }
 
-table.top-quotes .score.unchanged,
-table.nicks-and-aliases .nick.unchanged {
+table > * > tr > th.unchanged.unchanged,
+table > * > tr > td.unchanged.unchanged {
   color: white;
+  border-top: none;
 }
 
 table.top-quotes .quote .body,
@@ -27,88 +28,54 @@ table.top-quotes .score {
   padding: 0.5em;
 }
 
-table.top-quotes tr.quote .body,
-table.quotes-votes tr.quote .body,
-table.quotes-votes .votes,
 table.booktable.booktable-airy > * > tr > th,
 table.booktable.booktable-airy > * > tr > td {
   padding: 0.6em 0.3em;
 }
 
-table.nicks-and-aliases .nick,
-table.nicks-and-aliases .alias,
-table.bim-rides th,
-table.bim-rides td,
-table.bim-vehicles th,
-table.bim-vehicles td,
-main.bim-details table th,
-main.bim-details table td,
 table.booktable > * > tr > th,
 table.booktable > * > tr > td {
   padding: 0.3em 0.6em;
 }
 
-table.bim-types th,
-table.bim-types td,
 table.booktable.booktable-spaced > * > tr > th,
 table.booktable.booktable-spaced > * > tr > td {
   padding: 0.6em;
 }
 
-table.top-quotes tr.quote:first-child td.body,
-table.quotes-votes tr:first-child td,
-table.nicks-and-aliases tr:first-child td,
-table.bim-rides tr:first-child th,
-table.bim-rides tr:first-child td,
-table.bim-types tr:first-child th,
-table.bim-types tr:first-child td,
-table.bim-vehicles tr:first-child th,
-table.bim-vehicles tr:first-child td,
-main.bim-details table tr:first-child th,
-main.bim-details table tr:first-child td,
 table.booktable > * > tr:first-child > th,
-table.booktable > * > tr:first-child > td {
+table.booktable > * > tr:first-child > td,
+table.booktable.barless > * > tr:first-child > th,
+table.booktable.barless > * > tr:first-child > td {
   border-top: 2px solid black;
   padding-top: 0.6em;
 }
 
-table.top-quotes tr.quote td.body,
-table.top-quotes td.score.changed,
-table.quotes-votes td,
-table.nicks-and-aliases td.alias,
-table.nicks-and-aliases td.nick.changed,
-table.bim-types tr td,
 table.booktable > * > tr > th,
 table.booktable > * > tr > td {
   border-top: 1px solid black;
 }
 
-table.top-quotes tr:first-child td.score.changed,
-table.nicks-and-aliases tr:first-child td.nick.changed,
-table.booktable > * > tr.new-section > td {
+table.booktable.barless > * > tr > th,
+table.booktable.barless > * > tr > td {
+  border-top: none;
+}
+
+table.booktable > * > tr.new-section > td,
+table.booktable.barless > * > tr.new-section > td {
   border-top: 2px solid black;
   padding-top: 0.6em;
 }
 
-table.top-quotes tr:last-child td,
-table.quotes-votes tr:last-child td,
-table.nicks-and-aliases tr:last-child td,
 table.booktable.booktable-airy > * > tr:last-child > th,
 table.booktable.booktable-airy > * > tr:last-child > td {
-  border-bottom: 2px solid black;
   padding-bottom: 0.3em;
 }
 
-table.bim-rides tr:last-child th,
-table.bim-rides tr:last-child td,
-table.bim-types tr:last-child th,
-table.bim-types tr:last-child td,
-table.bim-vehicles tr:last-child th,
-table.bim-vehicles tr:last-child td,
-main.bim-details table tr:last-child th,
-main.bim-details table tr:last-child td,
 table.booktable > * > tr:last-child > th,
-table.booktable > * > tr:last-child > td {
+table.booktable > * > tr:last-child > td,
+table.booktable.barless > * > tr:last-child > th,
+table.booktable.barless > * > tr:last-child > td {
   border-bottom: 2px solid black;
   padding-bottom: 0.6em;
 }
