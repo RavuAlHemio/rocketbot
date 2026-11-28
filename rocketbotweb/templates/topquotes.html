@@ -7,7 +7,7 @@
 
 <h1>Top Quotes</h1>
 
-<table class="top-quotes">
+<table class="top-quotes booktable booktable-airy">
   {% for quote in quotes %}
     <tr class="quote">
       <td aria-label="score" class="score {% if !quote.score_changed %}un{% endif %}changed">{{ quote.score }}</td>

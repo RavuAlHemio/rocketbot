@@ -2,7 +2,7 @@
 
 {% macro output_rides(rides, css_type, show_vehicle_type) %}
 
-<table class="bim-vehicle-rides {{ css_type }}">
+<table class="bim-vehicle-rides booktable {{ css_type }}">
   <tr>
     <th class="id">ID</th>
     {% if show_vehicle_type %}
@@ -44,7 +44,7 @@
 <section class="facts-figures">
 <h2>Facts &amp; Figures</h2>
 
-<table class="bim-vehicle">
+<table class="bim-vehicle booktable">
   <tr class="vehicle-number">
     <th>Vehicle number</th>
     <td>{{ veh.number }}</td>

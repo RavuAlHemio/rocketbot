@@ -7,7 +7,7 @@
 
 <h1>Nicks and Aliases</h1>
 
-<table class="nicks-and-aliases">
+<table class="nicks-and-aliases booktable">
   {% for alias in aliases %}
   <tr>
     <td aria-label="nick" class="nick {% if !alias.nick_changed %}un{% endif %}changed">{{ alias.nick|escape }}</td>
