@@ -113,6 +113,45 @@ impl CoverageVehiclePart {
             everybody_ride_count,
         }
     }
+
+    pub fn subtle_bg_color_var(&self) -> &str {
+        match (self.is_active, self.has_ride(), self.has_everybody_ride()) {
+            (false, false, false) => "--cov-iuu-bg-subtle",
+            (false, false, true ) => "--cov-iur-bg-subtle",
+            (false, true , false) => "--cov-iru-bg-subtle",
+            (false, true , true ) => "--cov-irr-bg-subtle",
+            (true , false, false) => "--cov-auu-bg-subtle",
+            (true , false, true ) => "--cov-aur-bg-subtle",
+            (true , true , false) => "--cov-aru-bg-subtle",
+            (true , true , true ) => "--cov-arr-bg-subtle",
+        }
+    }
+
+    pub fn saturated_bg_color_var(&self) -> &str {
+        match (self.is_active, self.has_ride(), self.has_everybody_ride()) {
+            (false, false, false) => "--cov-iuu-bg",
+            (false, false, true ) => "--cov-iur-bg",
+            (false, true , false) => "--cov-iru-bg",
+            (false, true , true ) => "--cov-irr-bg",
+            (true , false, false) => "--cov-auu-bg",
+            (true , false, true ) => "--cov-aur-bg",
+            (true , true , false) => "--cov-aru-bg",
+            (true , true , true ) => "--cov-arr-bg",
+        }
+    }
+
+    pub fn fg_color_var(&self) -> &str {
+        match (self.is_active, self.has_ride(), self.has_everybody_ride()) {
+            (false, false, false) => "--cov-iuu-fg",
+            (false, false, true ) => "--cov-iur-fg",
+            (false, true , false) => "--cov-iru-fg",
+            (false, true , true ) => "--cov-irr-fg",
+            (true , false, false) => "--cov-auu-fg",
+            (true , false, true ) => "--cov-aur-fg",
+            (true , true , false) => "--cov-aru-fg",
+            (true , true , true ) => "--cov-arr-fg",
+        }
+    }
 }
 
 #[derive(Clone, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]
@@ -128,6 +167,33 @@ impl CoverageLinePart {
 
     pub fn has_everybody_ride(&self) -> bool {
         self.everybody_ride_count > 0
+    }
+
+    pub fn subtle_bg_color_var(&self) -> &str {
+        match (self.has_ride(), self.has_everybody_ride()) {
+            (false, false) => "--cov-auu-bg-subtle",
+            (false, true ) => "--cov-aur-bg-subtle",
+            (true , false) => "--cov-aru-bg-subtle",
+            (true , true ) => "--cov-arr-bg-subtle",
+        }
+    }
+
+    pub fn saturated_bg_color_var(&self) -> &str {
+        match (self.has_ride(), self.has_everybody_ride()) {
+            (false, false) => "--cov-auu-bg",
+            (false, true ) => "--cov-aur-bg",
+            (true , false) => "--cov-aru-bg",
+            (true , true ) => "--cov-arr-bg",
+        }
+    }
+
+    pub fn fg_color_var(&self) -> &str {
+        match (self.has_ride(), self.has_everybody_ride()) {
+            (false, false) => "--cov-auu-fg",
+            (false, true ) => "--cov-aur-fg",
+            (true , false) => "--cov-aru-fg",
+            (true , true ) => "--cov-arr-fg",
+        }
     }
 }
 
@@ -169,6 +235,16 @@ struct BimCoverageTemplate {
     pub name_to_company: BTreeMap<String, CoverageCompany>,
     pub merge_mode: MergeMode,
 }
+impl BimCoverageTemplate {
+    fn mix_color_percentage(&self, vehicle_part: &CoverageVehiclePart) -> u8 {
+        let percentage = if vehicle_part.ride_count > 0 {
+            vehicle_part.ride_count * 100 / self.max_ride_count
+        } else {
+            vehicle_part.everybody_ride_count * 100 / self.everybody_max_ride_count
+        };
+        percentage.try_into().unwrap()
+    }
+}
 
 #[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Template)]
 #[template(path = "bimcoverage-pickrider.html")]
@@ -184,6 +260,16 @@ struct BimLineCoverageTemplate {
     pub max_ride_count: i64,
     pub everybody_max_ride_count: i64,
     pub name_to_region: BTreeMap<String, LineCoverageRegion>,
+}
+impl BimLineCoverageTemplate {
+    fn mix_color_percentage(&self, line_part: &CoverageLinePart) -> u8 {
+        let percentage = if line_part.ride_count > 0 {
+            line_part.ride_count * 100 / self.max_ride_count
+        } else {
+            line_part.everybody_ride_count * 100 / self.everybody_max_ride_count
+        };
+        percentage.try_into().unwrap()
+    }
 }
 
 #[derive(Clone, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]

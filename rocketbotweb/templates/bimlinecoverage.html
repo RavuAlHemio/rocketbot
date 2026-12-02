@@ -5,12 +5,8 @@
   href="bim-query?line={{ line.number_str|urlencode|escape }}{% for company in all_companies %}&amp;company={{ company|urlencode|escape }}{% endfor %}"
 ><div
   class="line floaty {% if line.ride_count > 0 %}ridden{% else %}unridden{% endif %} {% if line.everybody_ride_count > 0 %}other-ridden{% else %}other-unridden{% endif %}"
-  {% if line.has_ride() -%}
-    style="background-color:{{ line.ride_count|mix_color(0, max_ride_count, "#eeffee", "#00ff00") }}"
-  {%- else if line.has_everybody_ride() -%}
-    style="background-color:{{ line.everybody_ride_count|mix_color(0, everybody_max_ride_count, "#ccccff", "#6666ff") }}"
-  {%- endif %}
   data-ride-count="{{ line.ride_count }}"
+  style="background-color:color-mix(in oklch, var({{ line.subtle_bg_color_var() }}), var({{ line.saturated_bg_color_var() }}) {{ self.mix_color_percentage(line) }}%);color:var({{ line.fg_color_var() }})"
 >{{ line.number_str|escape }}</div></a>
 {%- endmacro %}
 

@@ -11,14 +11,35 @@
   --less-subtle-cyan: #bff;
   --subtle-blue: #dfefff;
 
-  --cov-ridden-bg: #0f0;
-  --cov-ridden-fg: #000;
-  --cov-other-ridden-bg: #66f;
-  --cov-other-ridden-fg: #000;
-  --cov-unridden-bg: #ccc;
-  --cov-unridden-fg: #000;
-  --cov-inactive-bg: #000;
-  --cov-inactive-fg: #fff;
+  /*
+   * 1: a = active, i = inactive
+   * 2: r = I rode, u = I did not ride
+   * 3: r = others rode, u = others did not ride
+   */
+  --cov-arr-bg: #0f0;
+  --cov-arr-bg-subtle: #cfc;
+  --cov-arr-fg: #000;
+  --cov-aru-bg: #0ff;
+  --cov-aru-bg-subtle: #cff;
+  --cov-aru-fg: #000;
+  --cov-aur-bg: #88f;
+  --cov-aur-bg-subtle: #b3b3ff;
+  --cov-aur-fg: #000;
+  --cov-auu-bg: #aaa;
+  --cov-auu-bg-subtle: #ccc;
+  --cov-auu-fg: #000;
+  --cov-irr-bg: #ff0;
+  --cov-irr-bg-subtle: #ffc;
+  --cov-irr-fg: #000;
+  --cov-iru-bg: #fc0;
+  --cov-iru-bg-subtle: #fec;
+  --cov-iru-fg: #000;
+  --cov-iur-bg: #f66;
+  --cov-iur-bg-subtle: #fcc;
+  --cov-iur-fg: #000;
+  --cov-iuu-bg: #333;
+  --cov-iuu-bg-subtle: #666;
+  --cov-iuu-fg: #fff;
 }
 
 body {
@@ -308,6 +329,29 @@ table.bim-ride-query table.vehicles td.type {
     --active-link-color: #e00;
     --visited-link-color: #e70;
 
-    --cov-inactive-bg: #222;
+    --cov-arr-bg: #060;
+    --cov-arr-bg-subtle: #6c6;
+    --cov-arr-fg: #000;
+    --cov-aru-bg: #0cc;
+    --cov-aru-bg-subtle: #9cc;
+    --cov-aru-fg: #000;
+    --cov-aur-bg: #66c;
+    --cov-aur-bg-subtle: #99c;
+    --cov-aur-fg: #000;
+    --cov-auu-bg: #999;
+    --cov-auu-bg-subtle: #aaa;
+    --cov-auu-fg: #000;
+    --cov-irr-bg: #cc0;
+    --cov-irr-bg-subtle: #cc9;
+    --cov-irr-fg: #000;
+    --cov-iru-bg: #c60;
+    --cov-iru-bg-subtle: #c90;
+    --cov-iru-fg: #000;
+    --cov-iur-bg: #c66;
+    --cov-iur-bg-subtle: #c99;
+    --cov-iur-fg: #000;
+    --cov-iuu-bg: #333;
+    --cov-iuu-bg-subtle: #666;
+    --cov-iuu-fg: #fff;
   }
 }
