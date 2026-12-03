@@ -16,7 +16,7 @@ jobs:
       - name: trust repo directory
         run: git config --global --add safe.directory /__w/rocketbot/rocketbot
       - name: check out repository code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: verify no plugin omissions
         run: 'python3 cicd/plugin_check.py'
       - name: update version
@@ -32,7 +32,7 @@ jobs:
       - name: generate CountryCodes.json
         run: cargo run --example countrycodes
       - name: upload debug binary
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: rocketbot-debug
           path: |
@@ -71,7 +71,7 @@ jobs:
       - name: trust repo directory
         run: git config --global --add safe.directory /__w/rocketbot/rocketbot
       - name: check out repository code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: verify no plugin omissions
         run: 'python3 cicd/plugin_check.py'
       - name: update version
@@ -87,7 +87,7 @@ jobs:
       - name: generate CountryCodes.json
         run: cargo run --example countrycodes --release
       - name: upload release binary
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: rocketbot-release
           path: |
@@ -126,11 +126,11 @@ jobs:
       - name: trust repo directory
         run: git config --global --add safe.directory /__w/rocketbot/rocketbot
       - name: check out repository code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: compile sedify
         run: 'sh -c "cd rocketbot_plugin_sed/contrib/sedify && tsc"'
       - name: upload sedify artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: rocketbot-sedify
           path: |
@@ -159,7 +159,7 @@ jobs:
       - name: trust repo directory
         run: git config --global --add safe.directory /__w/rocketbot/rocketbot
       - name: check out repository code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: verify no plugin omissions
         run: 'python3 cicd/plugin_check.py'
       - name: update version
@@ -175,7 +175,7 @@ jobs:
       - name: generate CountryCodes.json
         run: '. $HOME/.cargo/env && . ./cicd/ubuntu_focal_gcc10.sh && cargo run --example countrycodes --release'
       - name: upload release binary
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: rocketbot-release-ubuntu-focal
           path: |

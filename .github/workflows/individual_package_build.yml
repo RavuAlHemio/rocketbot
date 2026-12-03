@@ -16,7 +16,7 @@ jobs:
       - name: trust repo directory
         run: git config --global --add safe.directory /__w/rocketbot/rocketbot
       - name: check out repository code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: fetch dependencies
         run: sh ./cicd/cargo_fetch.sh
       - name: run individual package build
