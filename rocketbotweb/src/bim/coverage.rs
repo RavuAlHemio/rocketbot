@@ -237,10 +237,12 @@ struct BimCoverageTemplate {
 }
 impl BimCoverageTemplate {
     fn mix_color_percentage(&self, vehicle_part: &CoverageVehiclePart) -> u8 {
-        let percentage = if vehicle_part.ride_count > 0 {
+        let percentage = if vehicle_part.ride_count > 0 && self.max_ride_count > 0 {
             vehicle_part.ride_count * 100 / self.max_ride_count
-        } else {
+        } else if vehicle_part.everybody_ride_count > 0 && self.everybody_max_ride_count > 0 {
             vehicle_part.everybody_ride_count * 100 / self.everybody_max_ride_count
+        } else {
+            0
         };
         percentage.try_into().unwrap()
     }
@@ -263,10 +265,12 @@ struct BimLineCoverageTemplate {
 }
 impl BimLineCoverageTemplate {
     fn mix_color_percentage(&self, line_part: &CoverageLinePart) -> u8 {
-        let percentage = if line_part.ride_count > 0 {
+        let percentage = if line_part.ride_count > 0 && self.max_ride_count > 0 {
             line_part.ride_count * 100 / self.max_ride_count
-        } else {
+        } else if line_part.everybody_ride_count > 0 && self.everybody_max_ride_count > 0 {
             line_part.everybody_ride_count * 100 / self.everybody_max_ride_count
+        } else {
+            0
         };
         percentage.try_into().unwrap()
     }
