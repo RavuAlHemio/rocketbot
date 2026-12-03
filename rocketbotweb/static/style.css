@@ -414,9 +414,9 @@ main.bim-veh-status div.spacing {
 
     --bimvs-unridden-bg: #333;
     --bimvs-unridden-fg: #ccc;
-    --bimvs-other-only-bg: #660;
+    --bimvs-other-only-bg: #330;
     --bimvs-other-only-fg: #ccc;
-    --bimvs-other-last-bg: #990;
+    --bimvs-other-last-bg: #660;
     --bimvs-other-last-fg: #ccc;
     --bimvs-you-last-recently-bg: #060;
     --bimvs-you-last-recently-fg: #ccc;
@@ -424,7 +424,7 @@ main.bim-veh-status div.spacing {
     --bimvs-you-only-recently-fg: #ccc;
     --bimvs-you-only-bg: #393;
     --bimvs-you-only-fg: #000;
-    --bimvs-you-last-bg: #6c6;
+    --bimvs-you-last-bg: #696;
     --bimvs-you-last-fg: #000;
   }
 }
