@@ -40,6 +40,21 @@
   --cov-iuu-bg: #333;
   --cov-iuu-bg-subtle: #666;
   --cov-iuu-fg: #fff;
+
+  --bimvs-unridden-bg: #ccc;
+  --bimvs-unridden-fg: #000;
+  --bimvs-other-only-bg: #ff9;
+  --bimvs-other-only-fg: #000;
+  --bimvs-other-last-bg: #ffc;
+  --bimvs-other-last-fg: #000;
+  --bimvs-you-last-recently-bg: #6f6;
+  --bimvs-you-last-recently-fg: #000;
+  --bimvs-you-only-recently-bg: #6f6;
+  --bimvs-you-only-recently-fg: #000;
+  --bimvs-you-only-bg: #9f9;
+  --bimvs-you-only-fg: #000;
+  --bimvs-you-last-bg: #cfc;
+  --bimvs-you-last-fg: #000;
 }
 
 body {
@@ -318,6 +333,49 @@ table.bim-ride-query table.vehicles td.type {
   flex-grow: 1;
 }
 
+
+main.bim-veh-status div.vehicle {
+  margin: 0.2em 0;
+  padding: 0.1em;
+}
+main.bim-veh-status div.vehicle.unridden {
+  background-color: var(--bimvs-unridden-bg);
+  color: var(--bimvs-unridden-fg);
+}
+main.bim-veh-status div.vehicle.other-only {
+  background-color: var(--bimvs-other-only-bg);
+  color: var(--bimvs-other-only-fg);
+}
+main.bim-veh-status div.vehicle.other-last { 
+  background-color: var(--bimvs-other-last-bg);
+  color: var(--bimvs-other-last-fg);
+}
+main.bim-veh-status div.vehicle.you-last-recently {
+  background-color: var(--bimvs-you-last-recently-bg);
+  color: var(--bimvs-you-last-recently-fg);
+}
+main.bim-veh-status div.vehicle.you-only-recently {
+  background-color: var(--bimvs-you-only-recently-bg);
+  color: var(--bimvs-you-only-recently-fg);
+}
+main.bim-veh-status div.vehicle.you-only {
+  background-color: var(--bimvs-you-only-bg);
+  color: var(--bimvs-you-only-fg);
+}
+main.bim-veh-status div.vehicle.you-last {
+  background-color: var(--bimvs-you-last-bg);
+  color: var(--bimvs-you-last-fg);
+}
+main.bim-veh-status div.ride span {
+  margin-left: 0.5em;
+}
+main.bim-veh-status div.ride span:first-child {
+  margin-left: 0;
+}
+main.bim-veh-status div.spacing {
+  height: 1em;
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --bg-color: #000;
@@ -353,5 +411,20 @@ table.bim-ride-query table.vehicles td.type {
     --cov-iuu-bg: #333;
     --cov-iuu-bg-subtle: #666;
     --cov-iuu-fg: #fff;
+
+    --bimvs-unridden-bg: #333;
+    --bimvs-unridden-fg: #ccc;
+    --bimvs-other-only-bg: #660;
+    --bimvs-other-only-fg: #ccc;
+    --bimvs-other-last-bg: #990;
+    --bimvs-other-last-fg: #ccc;
+    --bimvs-you-last-recently-bg: #060;
+    --bimvs-you-last-recently-fg: #ccc;
+    --bimvs-you-only-recently-bg: #060;
+    --bimvs-you-only-recently-fg: #ccc;
+    --bimvs-you-only-bg: #393;
+    --bimvs-you-only-fg: #000;
+    --bimvs-you-last-bg: #6c6;
+    --bimvs-you-last-fg: #000;
   }
 }
