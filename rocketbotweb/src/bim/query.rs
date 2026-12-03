@@ -609,7 +609,7 @@ pub(crate) async fn handle_bim_vehicle_status(request: &Request<Incoming>) -> Re
                 let state = match (&my_last_ride_opt, &other_last_ride_opt) {
                     (None, None) => LastRideState::Unridden,
                     (Some(my_last_ride), None) => {
-                        if my_last_ride.time <= timestamp && my_last_ride.time - timestamp < Duration::hours(24) {
+                        if my_last_ride.time <= timestamp && timestamp - my_last_ride.time < Duration::hours(24) {
                             LastRideState::YouOnlyRecently
                         } else {
                             LastRideState::YouOnly
@@ -618,7 +618,7 @@ pub(crate) async fn handle_bim_vehicle_status(request: &Request<Incoming>) -> Re
                     (None, Some(_other_last_ride)) => LastRideState::OtherOnly,
                     (Some(my_last_ride), Some(other_last_ride)) => {
                         if my_last_ride.time >= other_last_ride.time {
-                            if my_last_ride.time <= timestamp && my_last_ride.time - timestamp < Duration::hours(24) {
+                            if my_last_ride.time <= timestamp && timestamp - my_last_ride.time < Duration::hours(24) {
                                 LastRideState::YouLastRecently
                             } else {
                                 LastRideState::YouLast
